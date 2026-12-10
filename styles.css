@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap");
-
+/* Typsnitten laddas med <link> i index.html (snabbare än @import). */
 /* Ordningen bevarar kaskaden: grundstil, sidans delar, brytpunkter och effekter. */
 @import url("css/base.css");
 @import url("css/hero.css");
@@ -8,3 +7,4 @@
 @import url("css/responsive.css");
 @import url("css/animations.css");
 @import url("css/effects.css");
+@import url("css/v2.css");
