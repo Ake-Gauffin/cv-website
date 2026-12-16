@@ -456,3 +456,30 @@ console.log(
   'color:#c5e89a;font:600 16px DM Sans, sans-serif',
   'color:#abb5aa;font:13px DM Sans, sans-serif'
 );
+
+// Projektkorten: spotlight som följer pekaren (lutningen sköts av [data-tilt] ovan).
+document.querySelectorAll('.app-card').forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    if (!pointerMotion.matches) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - b.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - b.top}px`);
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--spot-x');
+    card.style.removeProperty('--spot-y');
+  });
+});
+
+// Escape room-kortet: hänglåsets klocka räknar ner.
+const lockCode = document.querySelector('.lock-body .code');
+if (lockCode && !reducedMotion.matches) {
+  let left = 60 * 60 - 1;
+  setInterval(() => {
+    if (document.hidden) return;
+    left = left > 0 ? left - 1 : 60 * 60 - 1;
+    const m = String(Math.floor(left / 60)).padStart(2, '0');
+    const s = String(left % 60).padStart(2, '0');
+    lockCode.textContent = `${m}:${s}`;
+  }, 1000);
+}
